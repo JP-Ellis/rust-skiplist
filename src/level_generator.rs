@@ -69,7 +69,7 @@ pub trait LevelGenerator {
     /// let generator = Geometric::default();
     /// assert_eq!(generator.total(), 16);
     /// ```
-    #[must_use]
+    #[must_use = "returns the maximum node height without modifying the generator"]
     fn total(&self) -> usize;
 
     /// Returns the number of skip links to allocate for a new node (its
@@ -96,6 +96,6 @@ pub trait LevelGenerator {
     /// let height = generator.level();
     /// assert!(height <= generator.total());
     /// ```
-    #[must_use]
+    #[must_use = "the sampled height is lost if unused, even though the generator state may have advanced"]
     fn level(&mut self) -> usize;
 }

@@ -36,7 +36,7 @@ impl<T, G: LevelGenerator, const N: usize> SkipList<T, N, G> {
     /// assert_eq!(list.get(3), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn get(&self, index: usize) -> Option<&T> {
         if index >= self.len {
             return None;
@@ -73,7 +73,7 @@ impl<T, G: LevelGenerator, const N: usize> SkipList<T, N, G> {
     /// assert_eq!(list.get(1), Some(&20));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a mutable reference to the value and has no effect unless it is used"]
     pub fn get_mut(&mut self, index: usize) -> Option<&mut T> {
         if index >= self.len {
             return None;
@@ -101,7 +101,7 @@ impl<T, G: LevelGenerator, const N: usize> SkipList<T, N, G> {
     /// assert_eq!(list.front(), Some(&1));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn front(&self) -> Option<&T> {
         self.head_ref().next_as_ref()?.value()
     }
@@ -126,7 +126,7 @@ impl<T, G: LevelGenerator, const N: usize> SkipList<T, N, G> {
     /// assert_eq!(list.get(1), Some(&20));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a mutable reference to the value and has no effect unless it is used"]
     pub fn front_mut(&mut self) -> Option<&mut T> {
         // SAFETY: `&mut self` guarantees exclusive access; `as_ref()` on the
         // head sentinel is valid for its lifetime.  `next()` returns the
@@ -155,7 +155,7 @@ impl<T, G: LevelGenerator, const N: usize> SkipList<T, N, G> {
     /// assert_eq!(list.back(), Some(&2));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn back(&self) -> Option<&T> {
         // SAFETY: self.tail is Some iff len > 0, an invariant maintained by all
         // mutating operations.  The pointer remains valid for the lifetime of &self.
@@ -182,7 +182,7 @@ impl<T, G: LevelGenerator, const N: usize> SkipList<T, N, G> {
     /// assert_eq!(list.get(0), Some(&10));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a mutable reference to the value and has no effect unless it is used"]
     pub fn back_mut(&mut self) -> Option<&mut T> {
         // SAFETY: self.tail is Some iff len > 0, an invariant maintained by all
         // mutating operations.  &mut self guarantees exclusive access, so no

@@ -242,7 +242,7 @@ impl<T: Ord, const N: usize> SkipSet<T, N, OrdComparator, Geometric> {
     /// operating system source under `getrandom` alone.
     #[cfg(any(feature = "std", feature = "getrandom"))]
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn new() -> Self {
         Self::with_comparator_and_level_generator(OrdComparator, Geometric::default())
     }
@@ -268,7 +268,7 @@ impl<T: Ord, G: LevelGenerator, const N: usize> SkipSet<T, N, OrdComparator, G> 
     /// assert!(set.is_empty());
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn with_level_generator(generator: G) -> Self {
         Self::with_comparator_and_level_generator(OrdComparator, generator)
     }
@@ -301,7 +301,7 @@ impl<T, C: Comparator<T>, const N: usize> SkipSet<T, N, C, Geometric> {
     /// operating system source under `getrandom` alone.
     #[cfg(any(feature = "std", feature = "getrandom"))]
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn with_comparator(comparator: C) -> Self {
         Self::with_comparator_and_level_generator(comparator, Geometric::default())
     }
@@ -331,7 +331,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert!(set.is_empty());
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn with_comparator_and_level_generator(comparator: C, generator: G) -> Self {
         Self {
             inner: OrderedSkipList::with_comparator_and_level_generator(comparator, generator),
@@ -351,7 +351,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert_eq!(set.len(), 0);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns the number of elements without modifying the collection"]
     pub fn len(&self) -> usize {
         self.inner.len()
     }
@@ -369,7 +369,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert!(set.is_empty());
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns whether the collection is empty without modifying it"]
     pub fn is_empty(&self) -> bool {
         self.inner.is_empty()
     }

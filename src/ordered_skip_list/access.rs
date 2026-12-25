@@ -22,7 +22,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
     /// let _cmp: &OrdComparator = list.comparator();
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the comparator without modifying the collection"]
     pub fn comparator(&self) -> &C {
         &self.comparator
     }
@@ -45,7 +45,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
     /// assert_eq!(list.first(), Some(&1));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn first(&self) -> Option<&T> {
         self.head_ref().next_as_ref()?.value()
     }
@@ -68,7 +68,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
     /// assert_eq!(list.last(), Some(&3));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn last(&self) -> Option<&T> {
         // SAFETY: self.tail is Some iff len > 0, an invariant maintained by all
         // mutating operations. The pointer remains valid for the lifetime of &self.
@@ -93,7 +93,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
     /// assert!(!list.contains(&2));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns whether the value is present without modifying the collection"]
     pub fn contains<Q>(&self, value: &Q) -> bool
     where
         Q: ?Sized,
@@ -130,7 +130,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
     /// assert_eq!(list.get(&4), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn get<Q>(&self, value: &Q) -> Option<&T>
     where
         Q: ?Sized,
@@ -164,7 +164,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
     /// assert_eq!(list.get_fast(&4), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn get_fast<Q>(&self, value: &Q) -> Option<&T>
     where
         Q: ?Sized,
@@ -202,7 +202,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
     /// assert_eq!(list.rank(&2), Some(1));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn get_first<Q>(&self, value: &Q) -> Option<&T>
     where
         Q: ?Sized,
@@ -240,7 +240,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
     /// assert_eq!(list.rank(&2), Some(1)); // first is still at rank 1
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn get_last<Q>(&self, value: &Q) -> Option<&T>
     where
         Q: ?Sized,
@@ -282,7 +282,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
     /// assert_eq!(list.get_by_index(3), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn get_by_index(&self, index: usize) -> Option<&T> {
         if index >= self.len {
             return None;
@@ -315,7 +315,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
     /// assert_eq!(list.rank(&99), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns the rank of the value without modifying the collection"]
     pub fn rank<Q>(&self, value: &Q) -> Option<usize>
     where
         Q: ?Sized,
@@ -359,7 +359,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
                   the expect fires only on an internal invariant violation"
     )]
     #[inline]
-    #[must_use]
+    #[must_use = "returns the number of matching elements without modifying the collection"]
     pub fn count<Q>(&self, value: &Q) -> usize
     where
         Q: ?Sized,

@@ -213,7 +213,7 @@ impl<V, const N: usize> Node<V, N> {
     /// * `max_levels` - The number of skip-link slots to initialise. Must be
     ///   `<= N`; a larger value panics.
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a node has no effect unless it is used"]
     pub(crate) fn new(max_levels: usize) -> Self {
         debug_assert!(
             max_levels <= N,
@@ -236,7 +236,7 @@ impl<V, const N: usize> Node<V, N> {
     ///   [`Node::new`].
     /// * `value` - The value the node will hold.
     #[inline]
-    #[must_use]
+    #[must_use = "the value is dropped if the returned node is unused"]
     pub(crate) fn with_value(height: usize, value: V) -> Self {
         debug_assert!(height <= N, "height ({height}) exceeds node capacity ({N})");
         Self {

@@ -223,7 +223,7 @@ impl<T, const N: usize> SkipList<T, N, Geometric> {
     /// operating system source under `getrandom` alone.
     #[cfg(any(feature = "std", feature = "getrandom"))]
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn new() -> Self {
         Self::with_level_generator(Geometric::default())
     }
@@ -265,7 +265,7 @@ impl<T, const N: usize> SkipList<T, N, Geometric> {
     )]
     #[cfg(any(feature = "std", feature = "getrandom"))]
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn with_capacity(capacity: usize) -> Self {
         let levels = Self::capacity_levels(capacity);
         #[expect(
@@ -305,7 +305,7 @@ impl<T, const N: usize> SkipList<T, N, Geometric> {
         doc = "[`SkipList::with_capacity`]: crate#features"
     )]
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn with_capacity_and_seed(capacity: usize, seed: u64) -> Self {
         #[expect(
             clippy::expect_used,
@@ -366,7 +366,7 @@ impl<T, G: LevelGenerator, const N: usize> SkipList<T, N, G> {
     /// assert!(list.is_empty());
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn with_level_generator(generator: G) -> Self {
         let max_levels = generator.total();
         debug_assert!(
@@ -435,7 +435,7 @@ impl<T, G: LevelGenerator, const N: usize> SkipList<T, N, G> {
     /// assert_eq!(list.len(), 0);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns the number of elements without modifying the collection"]
     pub fn len(&self) -> usize {
         self.len
     }
@@ -453,7 +453,7 @@ impl<T, G: LevelGenerator, const N: usize> SkipList<T, N, G> {
     /// assert!(list.is_empty());
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns whether the collection is empty without modifying it"]
     pub fn is_empty(&self) -> bool {
         self.len == 0
     }
