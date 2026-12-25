@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- markdownlint-disable -->
 
+## [2.0.2](https://github.com/JP-Ellis/rust-skiplist/compare/v2.0.1...v2.0.2) - _2026-12-25_
+
+### 🎨 Styling
+
+-   Reformat yaml with biome
+
+-   Move [badges] and [features] ahead of the targets
+
+### ⚙️ Miscellaneous Tasks
+
+-   Replace yamlfix with biome
+
+
 ## [2.0.1](https://github.com/JP-Ellis/rust-skiplist/compare/v2.0.0...v2.0.1) - _2026-10-28_
 
 This release is a performance pass (with on bug fix).
