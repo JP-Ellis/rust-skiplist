@@ -395,7 +395,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert!(!a.is_disjoint(&b));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns the result of the comparison without modifying either set"]
     pub fn is_disjoint(&self, other: &Self) -> bool {
         let mut ai = self.inner.iter().peekable();
         let mut bi = other.inner.iter().peekable();
@@ -435,7 +435,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert!(!b.is_subset(&a));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns the result of the comparison without modifying either set"]
     pub fn is_subset(&self, other: &Self) -> bool {
         if self.len() > other.len() {
             return false;
@@ -484,7 +484,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert!(!b.is_superset(&a));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns the result of the comparison without modifying either set"]
     pub fn is_superset(&self, other: &Self) -> bool {
         other.is_subset(self)
     }

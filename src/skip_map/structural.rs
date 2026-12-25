@@ -230,7 +230,7 @@ impl<K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> SkipMap<K, V, N,
     /// assert_eq!(b_keys, [3, 4, 5]);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "the split-off elements are dropped if the returned collection is unused"]
     pub fn split_off<Q>(&mut self, key: &Q) -> Self
     where
         Q: ?Sized,

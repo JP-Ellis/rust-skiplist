@@ -305,7 +305,7 @@ impl<T: Ord, const N: usize> OrderedSkipList<T, N, OrdComparator, Geometric> {
     /// operating system source under `getrandom` alone.
     #[cfg(any(feature = "std", feature = "getrandom"))]
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn new() -> Self {
         Self::with_comparator_and_level_generator(OrdComparator, Geometric::default())
     }
@@ -331,7 +331,7 @@ impl<T: Ord, G: LevelGenerator, const N: usize> OrderedSkipList<T, N, OrdCompara
     /// assert!(list.is_empty());
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn with_level_generator(generator: G) -> Self {
         Self::with_comparator_and_level_generator(OrdComparator, generator)
     }
@@ -364,7 +364,7 @@ impl<T, C: Comparator<T>, const N: usize> OrderedSkipList<T, N, C, Geometric> {
     /// operating system source under `getrandom` alone.
     #[cfg(any(feature = "std", feature = "getrandom"))]
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn with_comparator(comparator: C) -> Self {
         Self::with_comparator_and_level_generator(comparator, Geometric::default())
     }
@@ -394,7 +394,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
     /// assert!(list.is_empty());
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn with_comparator_and_level_generator(comparator: C, generator: G) -> Self {
         let max_levels = generator.total();
         // `debug_assert` fires in debug builds to catch misconfigured
@@ -465,7 +465,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
     /// assert_eq!(list.len(), 2);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns the number of elements without modifying the collection"]
     pub fn len(&self) -> usize {
         self.len
     }
@@ -485,7 +485,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> OrderedSkipList<T, 
     /// assert!(!list.is_empty());
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns whether the collection is empty without modifying it"]
     pub fn is_empty(&self) -> bool {
         self.len == 0
     }

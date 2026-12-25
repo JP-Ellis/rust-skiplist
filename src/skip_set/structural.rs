@@ -142,7 +142,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert_eq!(right_vals, [3, 4, 5]);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "the split-off elements are dropped if the returned collection is unused"]
     pub fn split_off_index(&mut self, index: usize) -> Self
     where
         C: Clone,
@@ -176,7 +176,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert_eq!(b_vals, [3, 4, 5]);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "the split-off elements are dropped if the returned collection is unused"]
     pub fn split_off<Q>(&mut self, value: &Q) -> Self
     where
         Q: ?Sized,

@@ -196,7 +196,7 @@ impl<T, G: LevelGenerator, const N: usize> SkipList<T, N, G> {
     /// assert_eq!(b_vals, [4, 5]);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "the split-off elements are dropped if the returned collection is unused"]
     pub fn split_off(&mut self, at: usize) -> Self
     where
         G: Clone,
