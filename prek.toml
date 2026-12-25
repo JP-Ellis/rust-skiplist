@@ -36,13 +36,8 @@ hooks = [
 ]
 
 [[repos]]
-repo = "https://github.com/lyz-code/yamlfix/"
-rev = "1.19.1"
-hooks = [{ id = "yamlfix", args = ["--config-file", ".yamlfix.toml"] }]
-
-[[repos]]
 repo = "https://github.com/biomejs/pre-commit"
-rev = "v2.5.4"
+rev = "v2.6.12"
 hooks = [{ id = "biome-check" }]
 
 [[repos]]
