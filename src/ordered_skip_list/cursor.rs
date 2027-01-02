@@ -164,7 +164,7 @@ impl<'a, T, const N: usize, C: Comparator<T>, G: LevelGenerator> Cursor<'a, T, N
     /// let cur = list.lower_bound(Bound::Unbounded);
     /// assert_eq!(cur.peek_next(), Some(&1));
     /// ```
-    #[must_use]
+    #[must_use = "returns the adjacent value without moving the cursor"]
     #[inline]
     pub fn peek_next(&self) -> Option<&'a T> {
         // SAFETY: `current` is valid for `'a` (it is inside the list borrowed
@@ -193,7 +193,7 @@ impl<'a, T, const N: usize, C: Comparator<T>, G: LevelGenerator> Cursor<'a, T, N
     /// let cur = list.upper_bound(Bound::Unbounded);
     /// assert_eq!(cur.peek_prev(), Some(&2));
     /// ```
-    #[must_use]
+    #[must_use = "returns the adjacent value without moving the cursor"]
     #[inline]
     pub fn peek_prev(&self) -> Option<&'a T> {
         // SAFETY: `current` is valid for `'a`.
@@ -385,7 +385,7 @@ impl<T, const N: usize, C: Comparator<T>, G: LevelGenerator> CursorMut<'_, T, N,
     /// let ro = cur.as_cursor();
     /// assert_eq!(ro.peek_next(), Some(&1));
     /// ```
-    #[must_use]
+    #[must_use = "creates a read-only cursor and has no effect unless it is used"]
     #[inline]
     pub fn as_cursor(&self) -> Cursor<'_, T, N, C, G> {
         Cursor {
@@ -411,7 +411,7 @@ impl<T, const N: usize, C: Comparator<T>, G: LevelGenerator> CursorMut<'_, T, N,
     /// let mut cur = list.lower_bound_mut(Bound::Unbounded);
     /// assert_eq!(cur.peek_next(), Some(&42));
     /// ```
-    #[must_use]
+    #[must_use = "returns the adjacent value without moving the cursor"]
     #[inline]
     pub fn peek_next(&self) -> Option<&T> {
         // SAFETY: `current` is valid for the list's lifetime.
@@ -436,7 +436,7 @@ impl<T, const N: usize, C: Comparator<T>, G: LevelGenerator> CursorMut<'_, T, N,
     /// let mut cur = list.upper_bound_mut(Bound::Unbounded);
     /// assert_eq!(cur.peek_prev(), Some(&42));
     /// ```
-    #[must_use]
+    #[must_use = "returns the adjacent value without moving the cursor"]
     #[inline]
     pub fn peek_prev(&self) -> Option<&T> {
         // SAFETY: `current` is valid for the list's lifetime.

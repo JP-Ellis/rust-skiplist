@@ -87,7 +87,7 @@ impl<'a, T, const N: usize, C: Comparator<T>, G: LevelGenerator> Cursor<'a, T, N
     /// let cur = set.lower_bound(Bound::Unbounded);
     /// assert_eq!(cur.peek_next(), Some(&1));
     /// ```
-    #[must_use]
+    #[must_use = "returns the adjacent value without moving the cursor"]
     #[inline]
     pub fn peek_next(&self) -> Option<&'a T> {
         self.inner.peek_next()
@@ -108,7 +108,7 @@ impl<'a, T, const N: usize, C: Comparator<T>, G: LevelGenerator> Cursor<'a, T, N
     /// let cur = set.upper_bound(Bound::Unbounded);
     /// assert_eq!(cur.peek_prev(), Some(&2));
     /// ```
-    #[must_use]
+    #[must_use = "returns the adjacent value without moving the cursor"]
     #[inline]
     pub fn peek_prev(&self) -> Option<&'a T> {
         self.inner.peek_prev()
@@ -237,7 +237,7 @@ impl<'a, T, const N: usize, C: Comparator<T>, G: LevelGenerator> CursorMut<'a, T
     /// let ro = cur.as_cursor();
     /// assert_eq!(ro.peek_next(), Some(&1));
     /// ```
-    #[must_use]
+    #[must_use = "creates a read-only cursor and has no effect unless it is used"]
     #[inline]
     pub fn as_cursor(&self) -> Cursor<'_, T, N, C, G> {
         Cursor::new(self.inner.as_cursor())
@@ -258,7 +258,7 @@ impl<'a, T, const N: usize, C: Comparator<T>, G: LevelGenerator> CursorMut<'a, T
     /// let mut cur = set.lower_bound_mut(Bound::Unbounded);
     /// assert_eq!(cur.peek_next(), Some(&42));
     /// ```
-    #[must_use]
+    #[must_use = "returns the adjacent value without moving the cursor"]
     #[inline]
     pub fn peek_next(&self) -> Option<&T> {
         self.inner.peek_next()
@@ -279,7 +279,7 @@ impl<'a, T, const N: usize, C: Comparator<T>, G: LevelGenerator> CursorMut<'a, T
     /// let mut cur = set.upper_bound_mut(Bound::Unbounded);
     /// assert_eq!(cur.peek_prev(), Some(&42));
     /// ```
-    #[must_use]
+    #[must_use = "returns the adjacent value without moving the cursor"]
     #[inline]
     pub fn peek_prev(&self) -> Option<&T> {
         self.inner.peek_prev()

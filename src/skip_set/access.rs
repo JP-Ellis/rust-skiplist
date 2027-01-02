@@ -23,7 +23,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert_eq!(set.first(), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn first(&self) -> Option<&T> {
         self.inner.first()
     }
@@ -42,7 +42,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert_eq!(set.last(), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn last(&self) -> Option<&T> {
         self.inner.last()
     }
@@ -61,7 +61,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert!(!set.contains(&1));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns whether the value is present without modifying the collection"]
     pub fn contains<Q>(&self, value: &Q) -> bool
     where
         Q: ?Sized,
@@ -87,7 +87,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert_eq!(set.get(&1), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn get<Q>(&self, value: &Q) -> Option<&T>
     where
         Q: ?Sized,
@@ -115,7 +115,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert_eq!(set.get_by_index(3), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn get_by_index(&self, index: usize) -> Option<&T> {
         self.inner.get_by_index(index)
     }
@@ -142,7 +142,7 @@ impl<T, C: Comparator<T>, G: LevelGenerator, const N: usize> SkipSet<T, N, C, G>
     /// assert_eq!(set.rank(&99), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns the rank of the value without modifying the collection"]
     pub fn rank<Q>(&self, value: &Q) -> Option<usize>
     where
         Q: ?Sized,

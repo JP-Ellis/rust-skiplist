@@ -23,7 +23,7 @@ impl<K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> SkipMap<K, V, N,
     /// let _cmp: &OrdComparator = map.comparator();
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the comparator without modifying the collection"]
     pub fn comparator(&self) -> &C {
         &self.comparator
     }
@@ -46,7 +46,7 @@ impl<K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> SkipMap<K, V, N,
     /// assert_eq!(map.first_key_value(), Some((&1, &"a")));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the entry without modifying the collection"]
     pub fn first_key_value(&self) -> Option<(&K, &V)> {
         let kv = self.head_ref().next_as_ref()?.value()?;
         Some((&kv.0, &kv.1))
@@ -70,7 +70,7 @@ impl<K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> SkipMap<K, V, N,
     /// assert_eq!(map.last_key_value(), Some((&3, &"c")));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the entry without modifying the collection"]
     pub fn last_key_value(&self) -> Option<(&K, &V)> {
         // SAFETY: self.tail is Some iff len > 0, an invariant maintained by all
         // mutating operations.  The pointer remains valid for the lifetime of
@@ -96,7 +96,7 @@ impl<K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> SkipMap<K, V, N,
     /// assert!(!map.contains_key(&2));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns whether the key is present without modifying the collection"]
     pub fn contains_key<Q>(&self, key: &Q) -> bool
     where
         Q: ?Sized,
@@ -129,7 +129,7 @@ impl<K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> SkipMap<K, V, N,
     /// assert_eq!(map.get(&3), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the collection"]
     pub fn get<Q>(&self, key: &Q) -> Option<&V>
     where
         Q: ?Sized,
@@ -161,7 +161,7 @@ impl<K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> SkipMap<K, V, N,
     /// assert_eq!(map.get_key_value(&3), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the entry without modifying the collection"]
     pub fn get_key_value<Q>(&self, key: &Q) -> Option<(&K, &V)>
     where
         Q: ?Sized,
@@ -200,7 +200,7 @@ impl<K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> SkipMap<K, V, N,
     /// assert_eq!(map.get(&1), Some(&15));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a mutable reference to the value and has no effect unless it is used"]
     pub fn get_mut<Q>(&mut self, key: &Q) -> Option<&mut V>
     where
         Q: ?Sized,
@@ -236,7 +236,7 @@ impl<K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> SkipMap<K, V, N,
     /// assert_eq!(map.get_by_index(3), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the entry without modifying the collection"]
     pub fn get_by_index(&self, index: usize) -> Option<(&K, &V)> {
         if index >= self.len {
             return None;
@@ -269,7 +269,7 @@ impl<K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> SkipMap<K, V, N,
     /// assert_eq!(map.rank(&99), None);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns the rank of the key without modifying the collection"]
     pub fn rank<Q>(&self, key: &Q) -> Option<usize>
     where
         Q: ?Sized,

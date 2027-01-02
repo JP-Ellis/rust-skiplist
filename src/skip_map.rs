@@ -278,7 +278,7 @@ impl<K: Ord, V, const N: usize> SkipMap<K, V, N, OrdComparator, Geometric> {
     /// operating system source under `getrandom` alone.
     #[cfg(any(feature = "std", feature = "getrandom"))]
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn new() -> Self {
         Self::with_comparator_and_level_generator(OrdComparator, Geometric::default())
     }
@@ -304,7 +304,7 @@ impl<K: Ord, V, G: LevelGenerator, const N: usize> SkipMap<K, V, N, OrdComparato
     /// assert!(map.is_empty());
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn with_level_generator(generator: G) -> Self {
         Self::with_comparator_and_level_generator(OrdComparator, generator)
     }
@@ -337,7 +337,7 @@ impl<K, V, C: Comparator<K>, const N: usize> SkipMap<K, V, N, C, Geometric> {
     /// operating system source under `getrandom` alone.
     #[cfg(any(feature = "std", feature = "getrandom"))]
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn with_comparator(comparator: C) -> Self {
         Self::with_comparator_and_level_generator(comparator, Geometric::default())
     }
@@ -367,7 +367,7 @@ impl<K, V, C: Comparator<K>, G: LevelGenerator, const N: usize> SkipMap<K, V, N,
     /// assert!(map.is_empty());
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "constructing a collection has no effect unless it is used"]
     pub fn with_comparator_and_level_generator(comparator: C, generator: G) -> Self {
         let max_levels = generator.total();
         // `debug_assert` fires in debug builds to catch misconfigured
@@ -438,7 +438,7 @@ impl<K, V, C: Comparator<K>, G: LevelGenerator, const N: usize> SkipMap<K, V, N,
     /// assert_eq!(map.len(), 1);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns the number of elements without modifying the collection"]
     pub fn len(&self) -> usize {
         self.len
     }
@@ -458,7 +458,7 @@ impl<K, V, C: Comparator<K>, G: LevelGenerator, const N: usize> SkipMap<K, V, N,
     /// assert!(!map.is_empty());
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns whether the collection is empty without modifying it"]
     pub fn is_empty(&self) -> bool {
         self.len == 0
     }

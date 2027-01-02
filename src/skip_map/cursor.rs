@@ -157,7 +157,7 @@ impl<'a, K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> Cursor<'a, K
     /// let cur = map.lower_bound(Bound::Unbounded);
     /// assert_eq!(cur.peek_next(), Some((&1, &"a")));
     /// ```
-    #[must_use]
+    #[must_use = "returns the adjacent entry without moving the cursor"]
     #[inline]
     pub fn peek_next(&self) -> Option<(&'a K, &'a V)> {
         // SAFETY: current is valid for 'a.
@@ -183,7 +183,7 @@ impl<'a, K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> Cursor<'a, K
     /// let cur = map.upper_bound(Bound::Unbounded);
     /// assert_eq!(cur.peek_prev(), Some((&1, &"a")));
     /// ```
-    #[must_use]
+    #[must_use = "returns the adjacent entry without moving the cursor"]
     #[inline]
     pub fn peek_prev(&self) -> Option<(&'a K, &'a V)> {
         // SAFETY: current is valid for 'a.
@@ -347,7 +347,7 @@ impl<K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> CursorMut<'_, K,
     /// let ro = cur.as_cursor();
     /// assert_eq!(ro.peek_next(), Some((&1, &"a")));
     /// ```
-    #[must_use]
+    #[must_use = "creates a read-only cursor and has no effect unless it is used"]
     #[inline]
     pub fn as_cursor(&self) -> Cursor<'_, K, V, N, C, G> {
         Cursor {
@@ -379,7 +379,7 @@ impl<K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> CursorMut<'_, K,
     /// }
     /// assert_eq!(map.get(&1), Some(&"z"));
     /// ```
-    #[must_use]
+    #[must_use = "returns the adjacent entry without moving the cursor"]
     #[inline]
     pub fn peek_next(&mut self) -> Option<(&K, &mut V)> {
         // SAFETY: list is exclusively borrowed for 'a; current is valid.
@@ -408,7 +408,7 @@ impl<K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> CursorMut<'_, K,
     /// }
     /// assert_eq!(map.get(&1), Some(&"z"));
     /// ```
-    #[must_use]
+    #[must_use = "returns the adjacent entry without moving the cursor"]
     #[inline]
     pub fn peek_prev(&mut self) -> Option<(&K, &mut V)> {
         // SAFETY: current is valid; we hold exclusive access to the map via

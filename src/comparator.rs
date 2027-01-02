@@ -70,7 +70,7 @@ use core::{borrow::Borrow, cmp::Ordering, fmt};
 /// ```
 pub trait Comparator<T: ?Sized> {
     /// Compare `a` to `b`, returning the ordering of `a` relative to `b`.
-    #[must_use]
+    #[must_use = "comparing has no effect unless the returned ordering is used"]
     fn compare(&self, a: &T, b: &T) -> Ordering;
 }
 
@@ -165,7 +165,7 @@ pub trait ComparatorKey<T, Q: ?Sized>: Comparator<T> {
     /// The result must be consistent with the full comparison ordering:
     /// `compare_key(a, b.borrow())` must equal `compare(a, b)` whenever
     /// both are meaningful.
-    #[must_use]
+    #[must_use = "comparing has no effect unless the returned ordering is used"]
     fn compare_key(&self, stored: &T, key: &Q) -> Ordering;
 }
 

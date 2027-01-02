@@ -88,7 +88,7 @@ impl<'a, K, V, const N: usize, C: Comparator<K>, G: LevelGenerator>
                   is never exposed as an OccupiedEntry"
     )]
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the key without modifying the entry"]
     pub fn key(&self) -> &K {
         // SAFETY: self.node is a valid data node for &self's lifetime.
         &unsafe { self.node.as_ref() }.value().expect("data node").0
@@ -114,7 +114,7 @@ impl<'a, K, V, const N: usize, C: Comparator<K>, G: LevelGenerator>
                   is never exposed as an OccupiedEntry"
     )]
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the value without modifying the entry"]
     pub fn get(&self) -> &V {
         // SAFETY: self.node is a valid data node for &self's lifetime.
         &unsafe { self.node.as_ref() }.value().expect("data node").1
@@ -182,7 +182,7 @@ impl<'a, K, V, const N: usize, C: Comparator<K>, G: LevelGenerator>
                   is never exposed as an OccupiedEntry"
     )]
     #[inline]
-    #[must_use]
+    #[must_use = "consumes the entry and has no effect unless the result is used"]
     pub fn into_mut(self) -> &'a mut V {
         let mut node = self.node;
         // SAFETY: `node` is a valid, heap-allocated data node owned by `map`.
@@ -249,7 +249,7 @@ impl<'a, K, V, const N: usize, C: Comparator<K>, G: LevelGenerator>
     /// assert!(map.is_empty());
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "the removed value is dropped if it is not used"]
     pub fn remove(self) -> V {
         self.remove_entry().1
     }
@@ -294,7 +294,7 @@ impl<'a, K, V, const N: usize, C: Comparator<K>, G: LevelGenerator>
                   raw-pointer variables"
     )]
     #[inline]
-    #[must_use]
+    #[must_use = "the removed key and value are dropped if they are not used"]
     pub fn remove_entry(self) -> (K, V) {
         let Self {
             node: target_ptr,
@@ -433,7 +433,7 @@ impl<'a, K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> VacantEntry<
     /// }
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the key without modifying the entry"]
     pub fn key(&self) -> &K {
         &self.key
     }
@@ -451,7 +451,7 @@ impl<'a, K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> VacantEntry<
     /// }
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "consumes the entry and has no effect unless the result is used"]
     pub fn into_key(self) -> K {
         self.key
     }
@@ -694,7 +694,7 @@ impl<'a, K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> Entry<'a, K,
     /// assert_eq!(map.entry(1).key(), &1);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the key without modifying the entry"]
     pub fn key(&self) -> &K {
         match self {
             Self::Occupied(e) => e.key(),
@@ -791,7 +791,7 @@ impl<'a, K, V, const N: usize, C: Comparator<K>, G: LevelGenerator> Entry<'a, K,
     /// assert_eq!(map.get(&2), Some(&0));
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns the entry for further chaining and inserts nothing by itself"]
     pub fn and_modify<F>(self, f: F) -> Self
     where
         F: FnOnce(&mut V),

@@ -149,7 +149,7 @@ impl<'a, T, C: Comparator<T>, G: LevelGenerator, const N: usize> Entry<'a, T, N,
     /// assert_eq!(set.entry(7).key(), &7);
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the key without modifying the entry"]
     pub fn key(&self) -> &T {
         match self {
             Self::Occupied(e) => e.key(),
@@ -251,7 +251,7 @@ impl<'a, T, C: Comparator<T>, G: LevelGenerator, const N: usize> VacantEntry<'a,
     /// }
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the key without modifying the entry"]
     pub fn key(&self) -> &T {
         &self.value
     }
@@ -270,7 +270,7 @@ impl<'a, T, C: Comparator<T>, G: LevelGenerator, const N: usize> VacantEntry<'a,
     /// assert!(set.is_empty()); // nothing was inserted
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "consumes the entry and has no effect unless the result is used"]
     pub fn into_value(self) -> T {
         self.value
     }
@@ -313,7 +313,7 @@ impl<'a, T, C: Comparator<T>, G: LevelGenerator, const N: usize> OccupiedEntry<'
     /// }
     /// ```
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the key without modifying the entry"]
     pub fn key(&self) -> &T {
         &self.value
     }
@@ -340,7 +340,7 @@ impl<'a, T, C: Comparator<T>, G: LevelGenerator, const N: usize> OccupiedEntry<'
         reason = "the entry holds a data node, which always has a value"
     )]
     #[inline]
-    #[must_use]
+    #[must_use = "returns a reference to the element in the set without modifying it"]
     pub fn get(&self) -> &T {
         // SAFETY: `node` is a live data node of `set`, which is borrowed for
         // the life of `self`.
@@ -373,7 +373,7 @@ impl<'a, T, C: Comparator<T>, G: LevelGenerator, const N: usize> OccupiedEntry<'
         reason = "the entry holds a data node, which always has a value"
     )]
     #[inline]
-    #[must_use]
+    #[must_use = "consumes the entry and has no effect unless the result is used"]
     pub fn into_ref(self) -> &'a T {
         let Self { node, .. } = self;
         // SAFETY: `node` is a live data node of the set, which stays borrowed
